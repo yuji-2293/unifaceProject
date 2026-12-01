@@ -1,0 +1,29 @@
+// 基幹ファイル
+// servicesの登録/ サーバーの構築/ ルーティングの設定/ ミドルウェアの設定/ アプリケーションの起動
+
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Addにより、サービスをコンテナに登録する（依存性注入の設定）
+builder.Services.AddControllers();
+// OpenAPIを有効化
+builder.Services.AddOpenApi();
+
+// 上記の設定を元にappを作成
+var app = builder.Build();
+
+// 開発環境の場合はOpenAPIを有効化する
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+// HTTPSリダイレクトを有効化
+app.UseHttpsRedirection();
+
+// 認証・認可を有効化する
+app.UseAuthorization();
+// コントローラーのルーティングを有効化する
+app.MapControllers();
+// サーバーの起動
+app.Run();
