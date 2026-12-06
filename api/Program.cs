@@ -12,13 +12,16 @@ builder.Services.AddOpenApi();
 // 上記の設定を元にappを作成
 var app = builder.Build();
 
+//  ここまでがbuilderによるサービス登録とアプリケーション構築までの設定
+//  以下はミドルウェアの設定とアプリケーションの起動
+
 // 開発環境の場合はOpenAPIを有効化する
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
-// HTTPSリダイレクトを有効化
+// HTTPSリダイレクトを認可
 app.UseHttpsRedirection();
 
 // 認証・認可を有効化する
