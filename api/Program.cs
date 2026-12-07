@@ -26,7 +26,7 @@ app.UseHttpsRedirection();
 
 // 認証・認可を有効化する
 app.UseAuthorization();
-// コントローラーのルーティングを有効化する
+// HTTPリクエスト用エンドポイントを登録
 app.MapControllers();
 // サーバーの起動
 app.Run();
