@@ -1,3 +1,6 @@
+using api.Data;
+using Microsoft.EntityFrameworkCore;
+
 // 基幹ファイル
 // servicesの登録/ サーバーの構築/ ルーティングの設定/ ミドルウェアの設定/ アプリケーションの起動
 
@@ -8,6 +11,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // OpenAPIを有効化
 builder.Services.AddOpenApi();
+
+// DbContextをサービスとして登録
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 
 // 上記の設定を元にappを作成
 var app = builder.Build();
