@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 
 namespace api.Entities;
-
+// DBに永続化するデータを表すクラス
 public class Todo
 {
   public int Id { get; set; }

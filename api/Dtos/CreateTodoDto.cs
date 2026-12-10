@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 
 namespace api.Dtos;
-
+// リクエスト、レスポンスに対して使用されるDTOクラス
 public class CreateTodoDto
 {
   [Required]

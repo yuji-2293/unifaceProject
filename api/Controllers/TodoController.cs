@@ -9,7 +9,7 @@ namespace api.Controllers;
 [Route("api/[controller]")]
 public class TodosController : ControllerBase
 {
-  // DbContextを保持するフィールド
+  // _contextはAppDbContextのインスタンスを保持するフィールド
   // これにより、コントローラー内でデータベース操作が可能になる
   private readonly AppDbContext _context;
 
@@ -28,6 +28,8 @@ public class TodosController : ControllerBase
   }
   // POST: api/todos
   [HttpPost(Name = "CreateTodo")]
+  // CreateTodoアクションは、新しいTodoを作成するためのエンドポイント
+  // リクエストボディからCreateTodoDtoを受け取り、データベースに保存する「Create」という名前のメソッド
   public async Task<IActionResult> Create([FromBody] CreateTodoDto createTodoDto)
   {
     var todo = new Todo

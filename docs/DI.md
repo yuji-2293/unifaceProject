@@ -4,7 +4,22 @@
 ASP.NET Coreでは、サービスコンテナを使用して依存性注入を行うことができる。
 サービスコンテナに登録されたサービスは、コントローラーや他のサービスのコンストラクタに注入される。
 
-## サービス登録の方法、3つのライフサイクル
+- DIコンテナ: 依存性注入を管理するコンテナ。サービスの登録や解決を行う。
+- サービス: DIコンテナに登録されるオブジェクト。依存性注入の対象となる。
+- ライフサイクル: サービスの生成や破棄のタイミングを示す概念。Transient、Scoped、Singletonの3種類がある。
+- Controller: DIコンテナからサービスを注入されるクラス。通常はHTTPリクエストを処理する。
+- DbContext: データベースとのやり取りを行うクラス。通常はサービスとしてDIコンテナに登録される。
+- Program.cs: アプリケーションのエントリーポイントとなるクラス。通常はサービスの登録やミドルウェアの設定を行う。
+
+## エントリーポイント内でのDbContext設定
+
+- ASP.NET Coreでは、`Program.cs`がアプリケーションのエントリーポイントとなるが、DbContextの設定やサービスの登録はここで行うのが一般的である。これにより、アプリケーションの起動処理とデータベースアクセスの設定が分離され、コードの可読性と保守性が向上する。
+- `AddDbContext`を使用してDbContextを登録することで、HTTPリクエストごとに1つのインスタンスが作成され、ライフサイクル管理が自動的に行われる。
+> program.csでDbContextを登録することで、ControllerにDIコンテナからDbContextが注入されるようになる。
+> これにより、Controller内で`AppDbContext`を直接生成する必要がなくなり、責務を分離でき、テストや保守が容易になる。
+> インスタンス生成元がDIコンテナに移ることで、ControllerはDbContextの生成方法を意識せずに利用できるようになる。
+
+## サービス登録の方法と3つのライフサイクル
 
 ASP.NET Coreでは、サービスをサービスコンテナに登録する際に、ライフサイクルを指定することができる。
 ライフサイクルには、以下の3つがある。
@@ -20,4 +35,12 @@ ASP.NET Coreでは、サービスをサービスコンテナに登録する際�
 builder.Services.AddTransient<IMyService, MyService>();
 builder.Services.AddScoped<IMyService, MyService>();
 builder.Services.AddSingleton<IMyService, MyService>();
+```
+
+# 実際の使用例
+
+```csharp
+// DbContextをサービスとして登録
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 ```

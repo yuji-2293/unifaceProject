@@ -25,8 +25,13 @@ public class TodosController : ControllerBase
   private readonly AppDbContext _context;
   // /Data/AppDbContext.cs などで定義されているDbContextクラス
   // このフィールドを通じてデータベース操作を行う
+  // readonly修飾子により、このフィールドはコンストラクタでのみ初期化可能であり、以降変更できない
+  // _contextは、注入されたAppDbContextのインスタンスを保持するフィールドである
 
   // コンストラクタでAppDbContextを注入して初期化する
+  // コンストラクタとは、クラスのインスタンスが生成される際に呼び出される特別なメソッド
+  // ここでは、AppDbContextを注入してフィールドを初期化している
+  // TodoControllerというクラスのコンストラクタである
   public TodosController(AppDbContext context)
   {
     _context = context;
