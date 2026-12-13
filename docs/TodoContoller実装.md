@@ -2,6 +2,8 @@
 
 ## 実装概要
 
+- 
+
 ```csharp
 namespace api.Controllers;
 [ApiController] // この属性により、コントローラーがAPIコントローラーとして扱われる
@@ -13,15 +15,6 @@ namespace api.Controllers;
 
 public class TodosController : ControllerBase
 {
-   「ControllerBase」を継承しているので、APIコントローラーとしての基本機能を持つ
-  例: GETリクエストで全てのTodoを取得する場合、`Get`メソッドが使用される
-  例: POSTリクエストで新しいTodoを作成する場合、`Create`メソッドが使用される
-  例: GETリクエストで特定のTodoを取得する場合、`GetById`メソッドが使用される
-  例: PUTリクエストで特定のTodoを更新する場合、`Update`メソッドが使用される
-  例: DELETEリクエストで特定のTodoを削除する場合、`Delete`メソッドが使用される
-
--- 
-
   private readonly AppDbContext _context;
   // /Data/AppDbContext.cs などで定義されているDbContextクラス
   // このフィールドを通じてデータベース操作を行う
