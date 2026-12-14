@@ -21,11 +21,18 @@ public class TodosController : ControllerBase
 
   // GET: api/todos
   [HttpGet(Name = "GetTodos")]
-  public async Task<IActionResult> Get()
+  public async Task<IActionResult> Get([FromQuery] FilterTodoDto filterTodoDto)
   {
+    var query = _context.Todos.AsQueryable();
+    if (filterTodoDto.IsCompleted.HasValue)
+    {
+      query = query.Where(t => t.IsCompleted == filterTodoDto.IsCompleted);
+    }
 
-    return Ok(await _context.Todos.ToListAsync());
+    var todos = await query.ToListAsync();
+    return Ok(todos);
   }
+
   // POST: api/todos
   [HttpPost(Name = "CreateTodo")]
   // CreateTodoアクションは、新しいTodoを作成するためのエンドポイント
@@ -38,13 +45,13 @@ public class TodosController : ControllerBase
       IsCompleted = createTodoDto.IsCompleted,
       DueDate = createTodoDto.DueDate!.Value
     };
-
+    //  Entityファイルで定義した Todo エンティティの DbSet に新しい Todo オブジェクトを追加する
     _context.Todos.Add(todo);
     await _context.SaveChangesAsync();
 
     return CreatedAtAction(nameof(GetById), new { id = todo.Id }, todo);
   }
-
+  // GET: api/todos/{id}
   [HttpGet("{id}", Name = "GetTodoById")]
   public async Task<IActionResult> GetById(int id)
   {
@@ -54,5 +61,38 @@ public class TodosController : ControllerBase
       return NotFound("Not Found");
     }
     return Ok(todo);
+  }
+
+  // PUT: api/todos/{id}
+  [HttpPut("{id}", Name = "UpdateTodo")]
+  public async Task<IActionResult> Update(int id, [FromBody] UpdateTodoDto updateTodoDto)
+  {
+      var todo = await _context.Todos.FindAsync(id);
+      if (todo == null)
+      {
+          return NotFound("Not Found");
+      }
+
+      todo.Content = updateTodoDto.Content;
+      todo.IsCompleted = updateTodoDto.IsCompleted!.Value;
+      todo.DueDate = updateTodoDto.DueDate!.Value;
+      todo.UpdatedAt = DateTime.UtcNow;
+      await _context.SaveChangesAsync();
+
+      return NoContent();
+  }
+
+  // DELETE: api/todos/{id}
+  [HttpDelete("{id}", Name = "DeleteTodo")]
+  public async Task<IActionResult> Delete(int id)
+  {
+    var todo = await _context.Todos.FindAsync(id);
+    if( todo == null )
+    {
+      return NotFound("Not Found");
+    }
+    _context.Todos.Remove(todo);
+    await _context.SaveChangesAsync();
+    return NoContent();
   }
 }

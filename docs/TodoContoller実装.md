@@ -1,8 +1,26 @@
 # TodoControllerの実装
 
-## 実装概要
+## 実装の流れ
+- Entityの定義を行ったファイルをusingディレクティブでインポートする
+- DbContextを定義したファイルもusingディレクティブでインポートする
+- Dtoを定義したファイルもusingディレクティブでインポートする
+- ControllerBaseを継承したクラスを定義する
+- TodoControllerのコンストラクタを作成し、DbContextを注入して初期化する
+  - _contextフィールドに、注入されたAppDbContextのインスタンスを保持する
+- GET: api/todosのエンドポイントを作成し、全てのTodoを取得する
+- POST: api/todosのエンドポイントを作成し、新しいTodoを作成する
+- GET: api/todos/{id}のエンドポイントを作成し、特定のTodoを取得する
+- PUT: api/todos/{id}のエンドポイントを作成し、特定のTodoを更新する
+- DELETE: api/todos/{id}のエンドポイントを作成し、特定のTodoを削除する
 
-- 
+### POST: api/todos の流れ
+- DBと連携するために非同期メソッドを使用する
+- リクエストボディ属性([FromBody])を使用して、リクエストのJSONデータをCreateTodoDtoにバインドする
+- var todo = new Todo により、CreateTodoDtoから取得したデータを元に新しいTodoオブジェクトを作成する
+  - Todoオブジェクトに各エンティティの値を設定する
+- _context.Todos.Add(todo) により、作成したTodoオブジェクトをデータベースに追加するため、追跡対象に追加する
+- await _context.SaveChangesAsync() により、データベースに変更を保存する
+
 
 ```csharp
 namespace api.Controllers;

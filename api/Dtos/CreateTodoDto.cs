@@ -12,3 +12,19 @@ public class CreateTodoDto
   public DateOnly? DueDate { get; set; }
 
 }
+
+public class UpdateTodoDto
+{
+  [Required]
+  [MaxLength(100)]
+  public string Content { get; set; } = string.Empty;
+  [Required]
+  public bool? IsCompleted { get; set; }
+  [Required]
+  public DateOnly? DueDate { get; set; }
+}
+
+public class FilterTodoDto
+{
+  public bool? IsCompleted { get; set; }
+}
