@@ -16,6 +16,15 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// CORSの設定
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(builder => builder
+    .AllowAnyMethod()
+    .AllowAnyHeader()
+    .WithOrigins("http://localhost:5173"));
+
+});
 
 // 上記の設定を元にappを作成
 var app = builder.Build();
@@ -28,13 +37,17 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+// CORSを有効化
+app.UseCors();
 
-// HTTPSリダイレクトを認可
+// HTTPSリダイレクトを有効化
 app.UseHttpsRedirection();
 
-// 認証・認可を有効化する
+// 認可を有効化する
 app.UseAuthorization();
+
 // HTTPリクエスト用エンドポイントを登録
 app.MapControllers();
+
 // サーバーの起動
 app.Run();

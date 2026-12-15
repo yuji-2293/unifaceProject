@@ -39,6 +39,22 @@ builder.Services.AddSingleton<IMyService, MyService>();
 
 # 実際の使用例
 
+
+
+```csharp
+private readonly AppDbContext _context;
+
+public TodosController(AppDbContext context)
+{
+    _context = context;
+}
+```
+ここでは、`TodosController`に`AppDbContext`が依存性注入されていることを示している。
+コンストラクタで、`AppDbContext`のインスタンスが受け取られ、プライベートフィールドに格納されている。これにより、コントローラー内のアクションメソッドで`_context`を使用してデータベース操作が行えるようになる。
+また、DIを使用することで、テスト時にモックの`AppDbContext`を注入することも容易になり、単体テストの実施がしやすくなる。
+ここで、登場する`AppDbContext`は、`Program.cs`の下記コードでサービスとして登録されているため、DIコンテナから注入されることになる。
+そうして、生成されて注入された`AppDbContext`のインスタンスが、コントローラー内で利用可能になる。これにより、コントローラーはデータベースアクセスの詳細を意識せずに、必要なメソッドを使い、データベース操作を行うことができる。
+
 ```csharp
 // DbContextをサービスとして登録
 builder.Services.AddDbContext<AppDbContext>(options =>

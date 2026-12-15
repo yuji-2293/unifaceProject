@@ -8,17 +8,7 @@ Entity Framework Core (EF Core) は、.NET向けのオブジェクト関係マ�
 - データベースのスキーマをC#のクラスとして定義できる。
 - マイグレーション機能により、データベースのスキーマ変更を管理できる。
 - 複数のデータベースプロバイダーをサポートしている。
-  
-## PostgreSQLを使用する
 
-### 環境構築パッケージのインストール
-
-PostgreSQLを使用する場合、以下のNuGetパッケージをインストールする必要がある。
-
-- `dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL` = PostgreSQL用のEF Coreプロバイダー
-- `dotnet add package Microsoft.EntityFrameworkCore.Design` = EF Coreのマイグレーションやデザインタイム機能用
-- `dotnet tool install --global dotnet-ef` = EF Coreのコマンドラインツール
-  
 
 ## 手順
 1.  Entityクラスを作成する。dbテーブルに対応するC#のクラスを定義する。
