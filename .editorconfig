@@ -1,0 +1,31 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+
+# 改行・空白
+csharp_new_line_before_open_brace = all
+csharp_space_after_comma = true
+csharp_space_before_comma = false
+
+# usingの配置
+dotnet_sort_system_directives_first = true
+csharp_using_directive_placement = outside_namespace
+
+# 名前空間
+csharp_style_namespace_declarations = file_scoped:suggestion
+
+# 型の明示
+csharp_style_var_for_built_in_types = false:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = false:suggestion
+
+# 波括弧の使用
+csharp_prefer_braces = true:warning
