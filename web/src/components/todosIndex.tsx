@@ -1,12 +1,15 @@
 import { useTodos } from '../hooks/useTodos';
+import { useDelete } from '../hooks/useDelete';
 import { type Todo } from '../types/todoType';
 import { TodoUpdateForm } from './todoUpdateForm';
 import { useState } from 'react';
+import { toast } from 'sonner';
 
 type TodoEditProps = Pick<Todo, 'id' | 'content' | 'isCompleted' | 'dueDate'>;
 
 export const TodosIndex = () => {
   const { todos, isLoading, isError } = useTodos();
+  const { mutate } = useDelete();
   const [editId, setEditId] = useState<number | null>(null);
   const [content, setContent] = useState<string>('');
   const [isCompleted, setIsCompleted] = useState<boolean>(false);
@@ -17,6 +20,17 @@ export const TodosIndex = () => {
     setContent(todo.content);
     setIsCompleted(todo.isCompleted);
     setDueDate(todo.dueDate);
+  };
+
+  const handleDeleteClick = (id: number) => {
+    mutate(id, {
+      onSuccess: () => {
+        toast.success('Todo 削除成功');
+      },
+      onError: () => {
+        toast.error('Todo 削除失敗');
+      },
+    });
   };
 
   //toSorted: 比較結果を元に新しい配列を返す
@@ -59,6 +73,12 @@ export const TodosIndex = () => {
                 setDueDate={setDueDate}
               />
             )}
+            <button
+              className="bg-red-500 px-4 py-2 text-2xl font-bold"
+              onClick={() => handleDeleteClick(todo.id)}
+            >
+              Delete
+            </button>
           </li>
         ))}
       </ul>

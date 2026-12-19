@@ -1,13 +1,12 @@
 import apiClient from '../lib/apiClient';
-import { type TodoUpdateParams, type TodoUpdateResponse } from '../types/todoType';
+import { type TodoUpdateParams} from '../types/todoType';
 
 export default async function updateTodo(
   id: number,
   params: TodoUpdateParams
-): Promise<TodoUpdateResponse> {
+): Promise<void> {
   try {
-    const res = await apiClient.put<TodoUpdateResponse>(`/todos/${id}`, params);
-    return res.data;
+    await apiClient.put(`/todos/${id}`, params);
   } catch (error) {
     console.error('Failed to update todo:', error);
     throw error;

@@ -1,5 +1,6 @@
 import { useUpdate } from '../hooks/useUpdate';
 import { type TodoProps } from '../types/todoType';
+import { toast } from 'sonner';
 
 export const TodoUpdateForm = ({
   editId,
@@ -25,10 +26,14 @@ export const TodoUpdateForm = ({
       },
       {
         onSuccess: () => {
+          toast.success('Todo 更新成功');
           setContent('');
           setDueDate('');
           setIsCompleted(false);
           setEditId(null);
+        },
+        onError: () => {
+          toast.error('Todo 更新失敗');
         },
       }
     );

@@ -15,26 +15,26 @@ export interface Todo {
   dueDate: string;
 }
 
-// API レスポンスの型定義
+// API GETレスポンスの型定義
 export type TodoResponse = Todo[];
 
-// API リクエストの型定義
+// API POSTリクエストの型定義
 export interface TodoParams {
   content: string;
   dueDate: string;
 }
 
-// API 更新リクエストの型定義
+// API POSTレスポンスの型定義
+export type TodoCreateResponse = Todo;
+
+// API PUTリクエストの型定義
 export interface TodoUpdateParams {
   content?: string;
   isCompleted?: boolean;
   dueDate?: string;
 }
 
-// 更新レスポンスの型定義
-export type TodoUpdateResponse = Todo;
-
-// API 削除リクエストの型定義
+// API DELETEリクエストの型定義
 export interface TodoDeleteParams {
   id: number;
 }

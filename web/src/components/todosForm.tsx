@@ -1,6 +1,7 @@
 import { useCreate } from '../hooks/useCreate';
-import { type TodoParams} from '../types/todoType';
+import { type TodoParams } from '../types/todoType';
 import { useState } from 'react';
+import { toast } from 'sonner';
 
 export const TodosForm = () => {
   const { isSuccess, isPending, mutate } = useCreate();
@@ -10,9 +11,16 @@ export const TodosForm = () => {
   const handleCreateTodo = () => {
     if (isPending) return;
     const params: TodoParams = { content, dueDate };
-    mutate(params);
-    setContent('');
-    setDueDate('');
+    mutate(params, {
+      onSuccess: () => {
+        toast.success('Todo 作成成功');
+        setContent('');
+        setDueDate('');
+      },
+      onError: () => {
+        toast.error('Todo 作成失敗');
+      },
+    });
   };
   return (
     <div>
