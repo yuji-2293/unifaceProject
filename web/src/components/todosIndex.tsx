@@ -50,7 +50,7 @@ export const TodosIndex = () => {
       {isError && <div>Error loading todos.</div>}
       {todos.length === 0 ? (
         <div>
-          <p>データが未作成です。</p>
+          <p>表示できるデータがありません。</p>
         </div>
       ) : null}
       <div className="filter-section bg-green-300">
