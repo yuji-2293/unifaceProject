@@ -2,15 +2,22 @@ import { useCreate } from '../hooks/useCreate';
 import { type TodoParams } from '../types/todoType';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { todoFormValidation, type TodoFormValidation } from '../validations/todoFormValidation';
 
 export const TodosForm = () => {
-  const { isSuccess, isPending, mutate } = useCreate();
+  const { isPending, mutate } = useCreate();
   const [content, setContent] = useState('');
   const [isCompleted, setIsCompleted] = useState(false);
   const [dueDate, setDueDate] = useState('');
+  const [validationErrors, setValidationErrors] = useState<TodoFormValidation>({});
 
   const handleCreateTodo = () => {
     if (isPending) return;
+    const errors = todoFormValidation(content, dueDate);
+    setValidationErrors(errors);
+    if (Object.keys(errors).length > 0) return;
+
+    // errorsがない場合のみ、Todoを作成する
     const params: TodoParams = { content, dueDate, isCompleted };
     mutate(params, {
       onSuccess: () => {
@@ -24,19 +31,35 @@ export const TodosForm = () => {
       },
     });
   };
+
+  const handleContentChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setContent(e.target.value);
+    setValidationErrors((prev) => ({ ...prev, content: undefined }));
+  };
+
+  const handleDueDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setDueDate(e.target.value);
+    setValidationErrors((prev) => ({ ...prev, dueDate: undefined }));
+  };
+
+  const contentInvalid = Boolean(validationErrors.content);
+  const dueDateInvalid = Boolean(validationErrors.dueDate);
   return (
     <div>
       {isPending && <p>Loading...</p>}
-      {isSuccess && <p>Todo created successfully!</p>}
 
       <div className="todos-form bg-rose-400">
         <div className="content-form bg-rose-200">
+          {validationErrors.content && (
+            <p className="text-xl text-red-500">{validationErrors.content}</p>
+          )}
           <label htmlFor="content">Content:</label>
           <input
             id="content"
+            className={contentInvalid ? 'border-gray-500 focus-visible:ring-red-500' : ''}
             type="text"
             value={content}
-            onChange={(e) => setContent(e.target.value)}
+            onChange={handleContentChange}
           />
         </div>
         <div className="is-completed-form bg-rose-300 flex items-center justify-center p-2">
@@ -58,11 +81,15 @@ export const TodosForm = () => {
         </div>
         <div className="due-date-form bg-rose-100">
           <label htmlFor="dueDate">Due Date:</label>
+          {validationErrors.dueDate && (
+            <p className="text-xl text-red-500">{validationErrors.dueDate}</p>
+          )}
           <input
             id="dueDate"
+            className={dueDateInvalid ? 'border-gray-500 focus-visible:ring-red-500' : ''}
             type="date"
             value={dueDate}
-            onChange={(e) => setDueDate(e.target.value)}
+            onChange={handleDueDateChange}
           />
           <button onClick={handleCreateTodo} disabled={isPending}>
             Create Todo
