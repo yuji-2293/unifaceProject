@@ -1,9 +1,13 @@
 import apiClient from '../lib/apiClient';
-import { type TodoResponse } from '../types/todoType';
+import { type TodoResponse, type TodoFilterParams } from '../types/todoType';
 
-export default async function getTodos() {
+export default async function getTodos(params?: TodoFilterParams) {
   try {
-    const res = await apiClient.get<TodoResponse>('/todos');
+    const res = await apiClient.get<TodoResponse>('/todos', {
+      params: {
+        isCompleted: params?.isCompleted,
+      },
+    });
     return res.data;
   } catch (error) {
     console.error('Failed to fetch todos:', error);

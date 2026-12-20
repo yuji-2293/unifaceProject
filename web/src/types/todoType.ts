@@ -30,12 +30,20 @@ export type TodoCreateResponse = Todo;
 
 // API PUTリクエストの型定義
 export interface TodoUpdateParams {
-  content?: string;
-  isCompleted?: boolean;
-  dueDate?: string;
+  content: string;
+  isCompleted: boolean;
+  dueDate: string;
 }
 
 // API DELETEリクエストの型定義
 export interface TodoDeleteParams {
   id: number;
+}
+
+// フィルター条件の型定義
+export type TodoFilter = undefined | true | false;
+
+// フィルターリクエストの型定義
+export interface TodoFilterParams {
+  isCompleted: TodoFilter;
 }

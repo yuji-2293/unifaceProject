@@ -6,14 +6,18 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 type TodoEditProps = Pick<Todo, 'id' | 'content' | 'isCompleted' | 'dueDate'>;
+type TodoSelectFilter = 'undefined' | 'true' | 'false';
 
 export const TodosIndex = () => {
-  const { todos, isLoading, isError } = useTodos();
   const { mutate } = useDelete();
   const [editId, setEditId] = useState<number | null>(null);
   const [content, setContent] = useState<string>('');
   const [isCompleted, setIsCompleted] = useState<boolean>(false);
   const [dueDate, setDueDate] = useState<string>('');
+  const [filter, setFilter] = useState<TodoSelectFilter>('undefined');
+  const { todos, isLoading, isError } = useTodos({
+    isCompleted: filter === 'undefined' ? undefined : filter === 'true',
+  });
 
   const handleEditClick = (todo: TodoEditProps) => {
     setEditId(todo.id);
@@ -49,6 +53,19 @@ export const TodosIndex = () => {
           <p>データが未作成です。</p>
         </div>
       ) : null}
+      <div className="filter-section bg-green-300">
+        <label htmlFor="filter">フィルター条件:</label>
+        <select
+          id="filter"
+          className="px-2 py-1 mx-2 bg-white rounded"
+          value={filter}
+          onChange={(e) => setFilter(e.target.value as TodoSelectFilter)}
+        >
+          <option value="undefined">全件</option>
+          <option value="true">完了</option>
+          <option value="false">未完了</option>
+        </select>
+      </div>
       <ul>
         {sortedTodos.map((todo) => (
           <li key={todo.id}>
@@ -56,11 +73,6 @@ export const TodosIndex = () => {
               <p className={todo.isCompleted ? 'line-through text-red-500' : ''}>{todo.content}</p>
               <p>Due Date: {todo.dueDate}</p>
               <p>Status: {todo.isCompleted === true ? '完了' : '未完了'}</p>
-              {/* <input
-                type="checkbox"
-                checked={isCompleted}
-                onChange={(e) => setIsCompleted(e.target.checked)}
-              /> */}
             </div>
 
             <button

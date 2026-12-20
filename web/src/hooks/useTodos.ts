@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import getTodos from '../api/getTodos';
-import { type TodoResponse } from '../types/todoType';
+import { type TodoResponse, type TodoFilterParams } from '../types/todoType';
 
-export function useTodos() {
+export function useTodos(params?: TodoFilterParams) {
   const query = useQuery<TodoResponse>({
-    queryKey: ['todos'],
-    queryFn: getTodos,
+    queryKey: ['todos', params],
+    queryFn: () => getTodos(params),
   });
   const todos = query.data || [];
   return {
