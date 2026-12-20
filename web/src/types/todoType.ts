@@ -22,6 +22,7 @@ export type TodoResponse = Todo[];
 export interface TodoParams {
   content: string;
   dueDate: string;
+  isCompleted: boolean;
 }
 
 // API POSTレスポンスの型定義

@@ -52,9 +52,17 @@ export const TodosIndex = () => {
       <ul>
         {sortedTodos.map((todo) => (
           <li key={todo.id}>
-            <p className={todo.isCompleted ? 'line-through text-red-500' : ''}>{todo.content}</p>
-            <p>Due Date: {todo.dueDate}</p>
-            <p>Status: {todo.isCompleted === true ? '完了' : '未完了'}</p>
+            <div className="">
+              <p className={todo.isCompleted ? 'line-through text-red-500' : ''}>{todo.content}</p>
+              <p>Due Date: {todo.dueDate}</p>
+              <p>Status: {todo.isCompleted === true ? '完了' : '未完了'}</p>
+              {/* <input
+                type="checkbox"
+                checked={isCompleted}
+                onChange={(e) => setIsCompleted(e.target.checked)}
+              /> */}
+            </div>
+
             <button
               className="bg-amber-300 px-4 py-2 text-2xl font-bold"
               onClick={() => handleEditClick(todo)}
