@@ -45,7 +45,7 @@ export const TodosForm = () => {
   const contentInvalid = Boolean(validationErrors.content);
   const dueDateInvalid = Boolean(validationErrors.dueDate);
   return (
-    <div>
+    <div className="todos-form-container">
       {isPending && <p>Loading...</p>}
 
       <div className="todos-form bg-rose-400">
