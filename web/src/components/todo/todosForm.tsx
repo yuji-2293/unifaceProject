@@ -8,12 +8,16 @@ import { Input } from '../ui/input';
 import { Checkbox } from '../ui/checkbox';
 import { Label } from '../ui/label';
 import { Textarea } from '../ui/textarea';
-
-export const TodosForm = () => {
+import { getTodayJST } from '../../utils/date';
+export const TodosForm = ({
+  setIsOpen,
+}: {
+  setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
+}) => {
   const { isPending, mutate } = useCreate();
   const [content, setContent] = useState('');
   const [isCompleted, setIsCompleted] = useState(false);
-  const [dueDate, setDueDate] = useState('');
+  const [dueDate, setDueDate] = useState(getTodayJST);
   const [validationErrors, setValidationErrors] = useState<TodoFormValidation>({});
 
   const handleCreateTodo = () => {
@@ -30,6 +34,7 @@ export const TodosForm = () => {
         setContent('');
         setDueDate('');
         setIsCompleted(false);
+        setIsOpen(false);
       },
       onError: () => {
         toast.error('Todo 作成失敗');
@@ -49,6 +54,13 @@ export const TodosForm = () => {
 
   const contentInvalid = Boolean(validationErrors.content);
   const dueDateInvalid = Boolean(validationErrors.dueDate);
+
+  const handleCancel = () => {
+    setContent('');
+    setDueDate(getTodayJST());
+    setIsCompleted(false);
+    setValidationErrors({});
+  };
   return (
     <div className="todos-form-container border p-2 rounded-xl shadow-lg">
       {isPending && <p>Loading...</p>}
@@ -90,52 +102,58 @@ export const TodosForm = () => {
         {validationErrors.dueDate && (
           <p className="text-xl text-red-500">{validationErrors.dueDate}</p>
         )}
-        <input
+        <Input
           id="dueDate"
-          className={dueDateInvalid ? 'border-gray-500 focus-visible:ring-red-500' : ''}
+          className={` ${dueDateInvalid ? 'border-gray-500 focus-visible:ring-red-500' : ''} active:outline-none p-4`}
           type="date"
           value={dueDate}
           onChange={handleDueDateChange}
         />
       </div>
-
-      {/* {isPending && <p>Loading...</p>}
-
-
-        <div className="is-completed-form bg-rose-300 flex items-center justify-center p-2">
-          <label htmlFor="isCompleted">Completed:</label>
-          <div className="mx-2">
-            <input
-              className="w-5 h-5 rounded accent-blue-600 cursor-pointer focus:ring-2 focus:ring-blue-500 active:outline-none"
+      <div className="todo-isCompleted m-2 border-b-2 border-gray-200">
+        <div className="flex flex-col space-x-1 mb-2">
+          <div className="flex items-center space-x-1 mb-2">
+            <Label htmlFor="isCompleted">完了状態:</Label>
+            <span className=" inline-block bg-red-300 text-red-600 text-xs rounded-2xl p-0.5">
+              必須
+            </span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <Checkbox
               id="isCompleted"
-              type="checkbox"
               checked={isCompleted}
-              onChange={() => setIsCompleted(!isCompleted)}
+              onCheckedChange={(checked) => setIsCompleted(checked as boolean)}
             />
-          </div>
-          <div
-            className={`${isCompleted ? 'bg-green-200' : 'bg-gray-200'} is-completed-status py-1 px-2 rounded`}
-          >
-            {isCompleted ? '✔️ 完了' : '未完了'}
+            {isCompleted ? (
+              <p className="text-sm font-bold">
+                このタスクを<span className="text-base font-bold underline">完了済み</span>
+                として登録する
+              </p>
+            ) : (
+              <p className="text-sm font-bold">
+                このタスクを<span className="text-base font-bold underline">未完了</span>
+                として登録する
+              </p>
+            )}
           </div>
         </div>
-        <div className="due-date-form bg-rose-100">
-          <label htmlFor="dueDate">Due Date:</label>
-          {validationErrors.dueDate && (
-            <p className="text-xl text-red-500">{validationErrors.dueDate}</p>
-          )}
-          <input
-            id="dueDate"
-            className={dueDateInvalid ? 'border-gray-500 focus-visible:ring-red-500' : ''}
-            type="date"
-            value={dueDate}
-            onChange={handleDueDateChange}
-          />
-          <button onClick={handleCreateTodo} disabled={isPending}>
-            Create Todo
-          </button>
-        </div>
-      </div> */}
+      </div>
+
+      <div className="flex items-center justify-end space-x-1">
+        <Button
+          onClick={handleCancel}
+          className="bg-gray-300 text-gray-700 rounded-xl shadow-2xl p-2"
+        >
+          キャンセル
+        </Button>
+        <Button
+          onClick={handleCreateTodo}
+          className="bg-black text-white rounded-xl shadow-2xl p-2"
+          disabled={isPending}
+        >
+          タスクを作成
+        </Button>
+      </div>
     </div>
   );
 };

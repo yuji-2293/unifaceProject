@@ -1,13 +1,11 @@
-import { TodosIndex } from './components/todo/todosIndex';
 import { Toaster } from './components/ui/sonner';
-import { TodoDialog } from './components/todo/todoDialog';
+import { TodoTable } from './components/todo/todoTable';
 
 export default function App() {
   return (
-    <>
+    <div className="app-container min-h-svh bg-muted/30 space-y-4 text-foreground">
       <Toaster position="top-right" richColors />
-      <TodoDialog />
-      <TodosIndex />
-    </>
+      <TodoTable />
+    </div>
   );
 }
