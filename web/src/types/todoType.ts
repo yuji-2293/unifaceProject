@@ -7,6 +7,8 @@ export type TodoProps = {
   setContent: (content: string) => void;
   setIsCompleted: (isCompleted: boolean) => void;
   setDueDate: (dueDate: string) => void;
+  editDialogOpen: boolean;
+  setEditDialogOpen: (open: boolean) => void;
 };
 export interface Todo {
   id: number;
@@ -47,3 +49,10 @@ export type TodoFilter = undefined | true | false;
 export interface TodoFilterParams {
   isCompleted: TodoFilter;
 }
+
+// タブの選択値の型定義
+export type TodoSelectFilter = 'undefined' | 'true' | 'false';
+
+export type FilterProps = {
+  setFilter: (filter: TodoSelectFilter) => void;
+};
