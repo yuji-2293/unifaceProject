@@ -1,12 +1,12 @@
-import { TodosIndex } from './components/todosIndex';
-import { TodosForm } from './components/todosForm';
+import { TodosIndex } from './components/todo/todosIndex';
 import { Toaster } from './components/ui/sonner';
+import { TodoDialog } from './components/todo/todoDialog';
 
 export default function App() {
   return (
     <>
       <Toaster position="top-right" richColors />
-      <TodosForm />
+      <TodoDialog />
       <TodosIndex />
     </>
   );

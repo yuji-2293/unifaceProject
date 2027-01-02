@@ -1,6 +1,6 @@
-import { useTodos } from '../hooks/useTodos';
-import { useDelete } from '../hooks/useDelete';
-import { type Todo } from '../types/todoType';
+import { useTodos } from '../../hooks/useTodos';
+import { useDelete } from '../../hooks/useDelete';
+import { type Todo } from '../../types/todoType';
 import { TodoUpdateForm } from './todoUpdateForm';
 import { useState } from 'react';
 import { toast } from 'sonner';

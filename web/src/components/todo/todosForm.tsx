@@ -1,8 +1,13 @@
-import { useCreate } from '../hooks/useCreate';
-import { type TodoParams } from '../types/todoType';
+import { useCreate } from '../../hooks/useCreate';
+import { type TodoParams } from '../../types/todoType';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { todoFormValidation, type TodoFormValidation } from '../validations/todoFormValidation';
+import { todoFormValidation, type TodoFormValidation } from '../../validations/todoFormValidation';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
+import { Checkbox } from '../ui/checkbox';
+import { Label } from '../ui/label';
+import { Textarea } from '../ui/textarea';
 
 export const TodosForm = () => {
   const { isPending, mutate } = useCreate();
@@ -32,7 +37,7 @@ export const TodosForm = () => {
     });
   };
 
-  const handleContentChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleContentChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setContent(e.target.value);
     setValidationErrors((prev) => ({ ...prev, content: undefined }));
   };
@@ -45,23 +50,58 @@ export const TodosForm = () => {
   const contentInvalid = Boolean(validationErrors.content);
   const dueDateInvalid = Boolean(validationErrors.dueDate);
   return (
-    <div className="todos-form-container">
+    <div className="todos-form-container border p-2 rounded-xl shadow-lg">
       {isPending && <p>Loading...</p>}
-
-      <div className="todos-form bg-rose-400">
-        <div className="content-form bg-rose-200">
-          {validationErrors.content && (
-            <p className="text-xl text-red-500">{validationErrors.content}</p>
-          )}
-          <label htmlFor="content">Content:</label>
-          <input
-            id="content"
-            className={contentInvalid ? 'border-gray-500 focus-visible:ring-red-500' : ''}
-            type="text"
-            value={content}
-            onChange={handleContentChange}
-          />
+      <div className="todo-textarea m-2">
+        <div className="flex items-center space-x-1 mb-2">
+          <Label htmlFor="content">タスク内容:</Label>
+          <span className=" inline-block bg-red-300 text-red-600 text-xs rounded-2xl p-0.5">
+            必須
+          </span>
         </div>
+        {validationErrors.content && (
+          <p className="text-xl text-red-500">{validationErrors.content}</p>
+        )}
+        <Textarea
+          id="content"
+          value={content}
+          placeholder="タスクの内容を入力してください"
+          onChange={handleContentChange}
+          className={` ${contentInvalid ? 'border-gray-500 focus-visible:ring-red-500' : ''} active:outline-none`}
+        />
+        <div className="flex justify-end mt-1">
+          <p
+            className={
+              (content.length > 100 ? 'text-red-500 line-through' : 'text-gray-500') +
+              ' inline-block text-sm'
+            }
+          >
+            文字数: {content.length} / 100
+          </p>
+        </div>
+      </div>
+      <div className="todo-due-date m-2">
+        <div className="flex items-center space-x-1 mb-2">
+          <Label htmlFor="dueDate">予定日:</Label>
+          <span className=" inline-block bg-red-300 text-red-600 text-xs rounded-2xl p-0.5">
+            必須
+          </span>
+        </div>
+        {validationErrors.dueDate && (
+          <p className="text-xl text-red-500">{validationErrors.dueDate}</p>
+        )}
+        <input
+          id="dueDate"
+          className={dueDateInvalid ? 'border-gray-500 focus-visible:ring-red-500' : ''}
+          type="date"
+          value={dueDate}
+          onChange={handleDueDateChange}
+        />
+      </div>
+
+      {/* {isPending && <p>Loading...</p>}
+
+
         <div className="is-completed-form bg-rose-300 flex items-center justify-center p-2">
           <label htmlFor="isCompleted">Completed:</label>
           <div className="mx-2">
@@ -95,7 +135,7 @@ export const TodosForm = () => {
             Create Todo
           </button>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };

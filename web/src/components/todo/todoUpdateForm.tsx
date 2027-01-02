@@ -1,7 +1,7 @@
-import { useUpdate } from '../hooks/useUpdate';
-import { type TodoProps } from '../types/todoType';
+import { useUpdate } from '../../hooks/useUpdate';
+import { type TodoProps } from '../../types/todoType';
 import { toast } from 'sonner';
-import { todoFormValidation, type TodoFormValidation } from '../validations/todoFormValidation';
+import { todoFormValidation, type TodoFormValidation } from '../../validations/todoFormValidation';
 import { useState } from 'react';
 export const TodoUpdateForm = ({
   editId,
